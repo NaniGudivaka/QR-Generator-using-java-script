@@ -1,31 +1,39 @@
 const input = document.querySelector(".qr-input");
-const qrBox = document.querySelector(".qr-box");
 const generateBtn = document.querySelector(".generate-btn");
 const downloadBtn = document.querySelector(".download-btn");
+const qrBox = document.querySelector(".qr-box");
 
-let qrCode;
+downloadBtn.disabled = true;
 
 generateBtn.addEventListener("click", () => {
 
+let data = input.value.trim();
+
+if(data === ""){
+alert("Please enter path to generate QR");
+return;
+}
+
 qrBox.innerHTML = "";
 
-qrCode = new QRCode(qrBox,{
-text: input.value,
+new QRCode(qrBox,{
+text: data,
 width:200,
 height:200
 });
 
+downloadBtn.disabled = false;
+
 });
+
 
 downloadBtn.addEventListener("click", () => {
 
-const img = qrBox.querySelector("img");
+let img = qrBox.querySelector("img");
 
-if(img){
-const link = document.createElement("a");
+let link = document.createElement("a");
 link.href = img.src;
 link.download = "qr-code.png";
 link.click();
-}
 
 });

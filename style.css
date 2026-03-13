@@ -57,3 +57,7 @@ color:white;
 margin-top:25px;
 margin-left: 60px;
 }
+.download-btn:disabled{
+background:gray;
+cursor:not-allowed;
+}
